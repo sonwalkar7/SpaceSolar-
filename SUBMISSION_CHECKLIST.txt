@@ -1,0 +1,15 @@
+PIP submission checklist — items requiring author action before upload
+======================================================================
+1. Title page: replace "[corresponding-author email]" with your email.
+2. Live novelty search (unresolved risk): forward-citation screen of
+   Kosten et al. 2013 (Light Sci Appl) and Dupré/Vaillon/Green 2015 (SEMSC)
+   for any prior statement of the angular-restriction thermal-compensation
+   result; adjust Section 9 contribution statement if prior art is found.
+3. Reference verification pass (Zotero/CrossRef auto-lookup). Flagged items:
+   Ruppel–Würfel page; van Sark author list; Yablonovitch PVSC pages;
+   Markvart 2008 page; ROSA (Spence) exact venue/year; current Green
+   efficiency-tables version (v65 cited, verify latest).
+4. Wiley portal: upload pip_final.pdf as the manuscript (free-format initial
+   submission), figures individually if requested (figR1–figR6 at 300 dpi),
+   and SupportingInfo_space_pv_limits.m as Supporting Information.
+5. ORCID and any co-author/contributor roles in the portal forms.

@@ -1,0 +1,618 @@
+\documentclass[12pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx,amsmath,booktabs,siunitx}
+\usepackage[super,sort&compress]{natbib}
+\usepackage{setspace}\doublespacing
+\usepackage{lineno}\linenumbers
+\usepackage[hidelinks]{hyperref}
+\sisetup{detect-all}
+\newcommand{\Voc}{V_{\mathrm{oc}}}
+\newcommand{\Jsc}{J_{\mathrm{sc}}}
+\newcommand{\etaext}{\eta_{\mathrm{ext}}}
+\newcommand{\Om}{\Omega_{\mathrm{s}}}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+{\Large\bfseries Revisiting SQ Limit for Space PV:\\[0.35em]
+Temperature-Resolved Detailed-Balance Limits for Space Photovoltaics
+under AM0 Illumination with Angular-Selective Emission: GaAs, Triple-Junction,
+and TOPCon-Silicon Cells in Low Earth Orbit\par}
+\vspace{2em}
+{\large Nishikant Sonwalkar$^{1,*}$\par}
+\vspace{1em}
+$^{1}$Adaptive Waves Inc., Boston, MA 02125, USA\\[0.6em]
+$^{*}$Correspondence: Nishikant Sonwalkar, Adaptive Waves Inc., Boston, MA 02125, USA.\\
+Email: [nish@alum.mit.edu]
+\end{center}
+\vspace{1.5em}
+\noindent\textbf{Target journal:} \emph{Progress in Photovoltaics: Research and Applications}\\[0.3em]
+\textbf{Article type:} Research Article\\[0.3em]
+\textbf{Short title:} Revisiting SQ Limit for Space PV\\[0.4em]
+\textbf{Funding information:} U.S.\ National Science Foundation, Small Business
+Innovation Research (SBIR) program, Award No.~2127034.\\[0.4em]
+\textbf{Conflict of interest:} The author declares no competing financial
+interests arising from the results reported here; the author is affiliated with
+Adaptive Waves Inc., which conducts NSF SBIR--supported research on
+photon-management technologies for photovoltaics.\\[0.4em]
+\textbf{Data availability statement:} Code and derived datasets are available from the
+author on reasonable request; all results are reproducible from the equations
+and parameters stated in the text and appendices.
+\end{titlepage}
+
+
+
+\section*{Abstract}
+The Shockley--Queisser limit is customarily quoted at a single temperature
+against a terrestrial spectrum, whereas a low-Earth-orbit (LEO) array operates
+under AM0 across roughly 0--\SI{150}{\celsius}. We compute
+temperature-resolved detailed-balance ceilings using the tabulated ASTM
+extraterrestrial reference spectrum (G-173 ETR, consistent with E-490) and a
+Fresnel-plus-cerium-edge coverglass optical model, for three structures: a
+GaAs single junction, the fixed-gap InGaP/GaAs/Ge triple junction, and TOPCon
+silicon as a terrestrial-heritage candidate. The bare optimum-gap ceiling is
+31.4\%/28.2\%/25.5\% at 0/80/\SI{150}{\celsius}; under coverglass, GaAs
+reaches 28.1\%/25.5\%/23.2\% and the triple junction 33.3\%/30.3\%/27.7\%.
+For sun-pointed arrays the collimated AM0 beam removes the terrestrial
+diffuse-light penalty of angular-selective emission: in the radiative limit,
+solar-disk restriction adds $(kT_c/q)\ln(\pi/\Om)=\SIrange{253}{392}{mV}$
+with no photocurrent penalty and compensates the GaAs $\Voc$ temperature
+coefficient from \SI{-0.95}{} to \SI{-0.03}{mV.K^{-1}}. The gain applies only
+to the radiative dark current: for external luminescence efficiency
+$\etaext<1$ it is $(kT_c/q)\ln\{1/[f\etaext+(1-\etaext)]\}$, collapsing to
+119/77/\SI{60}{mV} at $\etaext=0.99/0.95/0.90$ and to single-digit
+millivolts at today's record-cell $\etaext$. A five-year LEO scenario with
+degrading $\etaext$ narrows but does not close the gap to the triple
+junction. The ceilings provide spectrum-faithful design targets; angular
+restriction emerges as a thermal-stabilization route contingent on
+near-unity external luminescence.
+
+\vspace{1ex}
+\noindent\textbf{Keywords:} space photovoltaics; detailed balance; AM0;
+angular restriction; external luminescence; coverglass.
+
+
+
+\section{Introduction}
+The Shockley--Queisser detailed-balance limit \citep{shockley1961} is the
+reference ceiling of photovoltaic device physics, but it is almost always
+stated at a single cell temperature of \SI{300}{K} against a terrestrial
+spectrum. A solar array in low Earth orbit meets neither condition. It is
+illuminated by the unfiltered extraterrestrial AM0 spectrum
+\citep{astmE490,astmG173,kopp2011}, and, lacking convective coupling, its
+temperature is set by radiative balance: it passes through a cold bound near
+\SI{0}{\celsius} (eclipse exit and low-illumination attitudes), operates in
+sunlight typically near \SIrange{60}{100}{\celsius}, and can approach
+\SI{150}{\celsius} on a fully sun-exposed absorber surface. Because the cell
+temperature is the cold reservoir of the underlying heat-engine description
+of photovoltaic conversion \citep{landsberg1998,markvart2008}, and because
+the detailed-balance $\Voc$ falls with $T_c$
+\citep{dupre2015,dupre2017}, a single-temperature statement of the limit is
+not the correct design ceiling for a space cell.
+
+This paper provides temperature-resolved detailed-balance ceilings for space
+photovoltaics computed with the tabulated ASTM extraterrestrial reference
+spectrum, and analyzes one mechanism---angular-selective emission---that is
+uniquely favorable for sun-pointed orbital arrays. Our aims are deliberately
+bounded. We do not revise Shockley--Queisser physics; we apply detailed
+balance under the boundary conditions of orbit (AM0 spectrum, orbital
+temperature range, protective coverglass, angular restriction, LEO radiation)
+and we present ideal radiative-limit results explicitly as upper bounds,
+quantifying at each step how non-idealities---above all a sub-unity external
+luminescence efficiency \citep{ross1967,miller2012,green2012rad}---erode
+them.
+
+The paper is organized as follows. Section~\ref{sec:sq} restates the
+detailed-balance construction with the exact loss decomposition of Alharbi
+and Kais \citep{alharbi2015} evaluated under the tabulated AM0 spectrum.
+Section~\ref{sec:ceiling} gives the bare-cell ceiling at the
+0/80/\SI{150}{\celsius} operating points and places it against the Carnot and
+Landsberg bounds \citep{landsberg1980,landsberg1998}.
+Section~\ref{sec:cover} introduces a physical Fresnel-plus-cerium-edge
+coverglass model and evaluates the three structures.
+Section~\ref{sec:angular} presents the angular-restriction analysis: the
+zero-photocurrent-penalty condition specific to collimated orbital
+illumination, the radiative-limit voltage bound and its thermal-compensation
+property, and---centrally---their dependence on external luminescence
+efficiency. Section~\ref{sec:rad} gives an illustrative five-year LEO
+degradation model in which $\etaext$ degrades with fluence.
+Section~\ref{sec:design} summarizes the ceilings as design targets,
+Section~\ref{sec:related} situates the work in the modified-detailed-balance
+literature, and Section~\ref{sec:conc} concludes.
+
+\section{Detailed balance and the exact loss decomposition under tabulated AM0}
+\label{sec:sq}
+Let $\phi(E)$ be the incident spectral photon flux and $\gamma(E)$ the
+carrier-multiplication factor ($\gamma=1$ throughout). The photogenerated and
+radiative-recombination current densities are \citep{shockley1961,alharbi2015}
+\begin{equation}
+J_g(E_g)=q\int_{E_g}^{\infty}\gamma(E)\,\phi(E)\,dE .
+\label{eq:jg}
+\end{equation}
+The radiative recombination current density is written in terms of the photon
+chemical potential $\mu=qV$:
+\begin{equation}
+J_r(E_g,V,T_c,\varepsilon_{\mathrm{em}})=q\,C(\varepsilon_{\mathrm{em}})
+\int_{E_g}^{\infty}\frac{E^{2}\,dE}{\exp\!\big[(E-qV)/(kT_c)\big]-1} .
+\label{eq:jr}
+\end{equation}
+Here $C(\varepsilon_{\mathrm{em}})$ contains the optical density of states and
+the external emission \'etendue; full front-hemisphere emission with a perfect
+rear mirror corresponds to $\varepsilon_{\mathrm{em}}=\pi$. The net current is
+$J=J_g-J_r$, and the efficiency is
+\begin{equation}
+\eta(E_g,T_c)=\frac{\max_V\,[V\,J(V)]}{P_{\mathrm{in}}},\qquad
+P_{\mathrm{in}}=\int_0^{\infty}E\,\phi(E)\,dE .
+\label{eq:eff}
+\end{equation}
+All energies in the analytical equations are in joules; in the numerical
+implementation photon energies are stored in electron-volts and the quadrature
+weights include the corresponding factors of $q$, avoiding dimensional
+ambiguity in the term $E-qV$. The three losses of the construction sum
+identically with $\eta$ to unity: the below-gap loss
+$L_{\mathrm{unabs}}$, the thermalization loss $L_{\mathrm{th}}$, and the
+recombination loss $L_r$,
+\begin{equation}
+L_{\mathrm{unabs}}=\frac{q}{P_{\mathrm{in}}}\int_0^{E_g}E\,\phi(E)\,dE ,
+\label{eq:lu}
+\end{equation}
+\begin{equation}
+L_{\mathrm{th}}=\frac{q}{P_{\mathrm{in}}}\int_{E_g}^{\infty}\big(E-\gamma(E)E_g\big)\,\phi(E)\,dE ,
+\label{eq:lth}
+\end{equation}
+\begin{equation}
+L_{r}=\frac{V\,J_r}{P_{\mathrm{in}}}
++\frac{q}{P_{\mathrm{in}}}\int_{E_g}^{\infty}\big(E_g-V\big)\gamma(E)\,\phi(E)\,dE .
+\label{eq:lr}
+\end{equation}
+
+\paragraph{Spectrum.} All results in this paper use the tabulated ASTM
+extraterrestrial reference spectrum---the ETR column of ASTM G-173
+\citep{astmG173}, which is consistent with ASTM E-490
+\citep{astmE490}---spanning \SIrange{280}{4000}{nm} and integrating to
+\SI{1347.9}{W.m^{-2}}; the sub-\SI{280}{nm} and beyond-\SI{4000}{nm} tails are
+completed with scale-matched \SI{5772}{K} blackbody extensions so that the
+total equals the E-490 solar constant of \SI{1366.1}{W.m^{-2}}
+(\SI{0.4}{\percent} above the modern total-solar-irradiance value
+\citep{kopp2011}; the UV tail is in any case removed by the coverglass of
+Section~\ref{sec:cover}, and the far-IR tail lies below all gaps considered).
+A diluted-blackbody proxy, used in an earlier version of this analysis,
+shifts the ceilings by a few tenths of a point; only tabulated-spectrum
+values are reported here.
+
+Figure~\ref{fig:losses} shows the decomposition at \SI{300}{K} across
+0.5--3.0\,eV with the band edges of Ge, Si, InP, GaAs, CdTe and InGaP marked.
+The converted fraction peaks at 30.3\% near \SI{1.25}{eV}. At the GaAs gap the
+budget is $L_{\mathrm{unabs}}=38.4\%$, $L_{\mathrm{th}}=20.9\%$,
+$L_r=10.9\%$, $\eta=29.8\%$.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.86\textwidth]{figR1_losses.png}
+\caption{Exact loss decomposition \citep{alharbi2015} under the tabulated AM0
+spectrum ($T_c=\SI{300}{K}$, $\gamma=1$). From bottom: converted fraction,
+recombination loss, thermalization loss, below-gap loss, summing to 100\% at
+every gap.}
+\label{fig:losses}
+\end{figure}
+
+\section{The bare-cell ceiling across the LEO thermal range}
+\label{sec:ceiling}
+We evaluate the ceiling at three operating points: \SI{0}{\celsius} as the
+cold bound (a cell near \SI{0}{\celsius} is typically at eclipse exit or
+partial illumination, so this bound is rarely realized at full AM0 power and
+is reported as a bound, not an operating point), \SI{80}{\celsius} as a
+representative nominal sunlit operating temperature for LEO flat arrays, and
+\SI{150}{\celsius} as the hot bound for a fully sun-exposed, poorly
+radiatively coupled absorber. Figure~\ref{fig:ceiling} shows the result: the
+optimum-gap ceiling is 31.4\% (\SI{0}{\celsius}, \SI{1.23}{eV}), 28.2\%
+(\SI{80}{\celsius}, \SI{1.30}{eV}), and 25.5\% (\SI{150}{\celsius},
+\SI{1.35}{eV}); at \SI{300}{K} it is 30.3\% at \SI{1.25}{eV}, consistent with
+tabulated single-junction values \citep{ruhle2016} transposed to AM0
+\citep{henry1980}. The optimum gap drifts upward with temperature because the
+dark current grows fastest for narrow gaps, an argument for wider-gap
+absorbers in hot orbits that is independent of radiation-hardness
+considerations \citep{dupre2015}..
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.86\textwidth]{figR2_ceiling.png}
+\caption{Bare-cell detailed-balance ceiling under the tabulated AM0 spectrum
+at the cold bound (\SI{0}{\celsius}), nominal sunlit operating point
+(\SI{80}{\celsius}), and hot bound (\SI{150}{\celsius}).}
+\label{fig:ceiling}
+\end{figure}
+
+
+
+
+
+\section{Thermodynamic bounds}
+\label{sec:thermo}
+The detailed-balance ceiling sits far below the thermodynamic heat-engine
+bound. Treating the solar photosphere as a reservoir at $T_s=\SI{5772}{K}$,
+the Carnot ceiling is
+\begin{equation}
+\eta_C = 1-\frac{T_c}{T_s},
+\label{eq:carnot}
+\end{equation}
+and the Landsberg ceiling is
+\begin{equation}
+\eta_L = 1-\frac{4}{3}\frac{T_c}{T_s}+\frac{1}{3}\left(\frac{T_c}{T_s}\right)^{4}.
+\label{eq:landsberg}
+\end{equation}
+At \SI{0}{\celsius} and \SI{150}{\celsius} these evaluate to approximately
+95.3\%/92.7\% and 93.7\%/90.2\%, respectively
+\citep{landsberg1980,landsberg1998,markvart2008}. The thermodynamic bounds
+barely move over the LEO thermal range, whereas the detailed-balance ceiling
+moves by several absolute points (Fig.~\ref{fig:carnot}); the sixty-point gap
+between them is the below-gap and thermalization forfeit of
+Fig.~\ref{fig:losses} plus the beam--hemisphere \'etendue mismatch that
+Section~\ref{sec:angular} addresses.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.86\textwidth]{figR3_carnot.png}
+\caption{Carnot and Landsberg thermodynamic ceilings (left axis) versus the
+GaAs and Si detailed-balance limits (right axis) over the LEO thermal range
+(tabulated AM0). The thermodynamic bounds are nearly flat in temperature;
+the detailed-balance ceiling is far lower and strongly temperature-dependent.}
+\label{fig:carnot}
+\end{figure}
+\section{Coverglass-constrained ceilings for the three structures}
+\label{sec:cover}
+\subsection{Structures and their standing}
+Three structures are compared. (i) A \textbf{GaAs single junction}
+(\SI{1.42}{eV}), the highest-external-luminescence single-junction material
+\citep{miller2012,green2012rad}. (ii) The \textbf{fixed-gap
+InGaP/GaAs/Ge triple junction} (1.86/1.42/\SI{0.67}{eV}), the space-heritage
+architecture of the class integrated on ROSA-type arrays
+\citep{yamaguchi2005,king2007,spence2018}. (iii) A \textbf{TOPCon-silicon}
+cell (\SI{1.12}{eV}). We emphasize that TOPCon is a terrestrial
+high-efficiency silicon architecture, not a flight-proven space cell; it is
+included as a candidate for lower-cost LEO arrays, and its radiative-limit
+ceilings must be read with silicon's Auger constraint in mind---its internal
+luminescence yield is fundamentally limited to well below that of GaAs
+\citep{kerr2003,richter2013,miller2012}, so real silicon approaches these
+ceilings less closely than GaAs approaches its own.
+
+\subsection{A physical coverglass optical model}
+A space cell flies behind a cerium-doped low-iron borosilicate coverglass
+providing particle and UV protection. Rather than an idealized transmission
+step, we use a physical optical model: a Sellmeier refractive index
+$n(\lambda)$ (borosilicate-crown coefficients as proxy) and a cerium UV
+extinction edge $k(\lambda)$ centered near \SI{335}{nm}, over
+\SIrange{300}{1200}{nm}, from which transmission and reflectance follow from
+the Fresnel equations at the air/glass and glass/adhesive interfaces with
+Beer--Lambert bulk absorption and incoherent multiple reflections
+(\SI{100}{\micro\meter} thickness; the full model, including oblique
+incidence, is provided as supplementary MATLAB code). The model yields a mean
+\SIrange{400}{800}{nm} transmission of 0.957 with a realistic UV cut-off; it
+remains a bounding simplification in that antireflection coatings (which
+raise in-band transmission), adhesive dispersion, and radiation darkening are
+not included, and a measured transmission curve for a specific qualified
+coverglass should replace it for flight prediction.
+
+\subsection{Results}
+Table~\ref{tab:cover} and Fig.~\ref{fig:practical} give the ceilings at the
+three operating points. The coverglass costs the GaAs cell
+2.2--2.7 points and TOPCon-Si 1.9--2.4 points; the fixed-gap triple junction
+loses 1.4--1.6 points. The triple junction's smaller loss arises through
+current matching: the UV removed by the cerium edge is drawn almost entirely
+from the wide-gap InGaP top sub-cell's photocurrent, and whether the stack
+loses output depends on whether that sub-cell is (or becomes)
+current-limiting---under this spectrum and gap set the top cell retains
+current margin, so the stack-level penalty is muted. (We note this supersedes
+a looser ``UV forfeited to thermalization'' phrasing: an absorbed UV photon
+still yields one electron--hole pair in InGaP; only its excess energy is
+thermalized, and the correct bookkeeping is through sub-cell currents.)
+Temperature dominates the coverglass at every point: moving GaAs from 0 to
+\SI{150}{\celsius} under coverglass costs 4.9 points, roughly twice the
+coverglass penalty.
+
+\begin{table}[t]\centering
+\caption{Detailed-balance ceilings (\%) under the tabulated AM0 spectrum,
+bare and behind the Fresnel--Ce coverglass, at the cold bound, nominal, and
+hot bound. Categories for the triple junction are kept distinct: the
+\emph{ideal} three-junction detailed-balance optimum (unconstrained gaps,
+one sun, \SI{300}{K}) is 48.0\% at (1.80/1.15/0.70)\,eV
+\citep{henry1980,devos1980,araujo1994}; the values tabulated are for the
+\emph{fixed} InGaP/GaAs/Ge gap set; practical record and array-level
+efficiencies are lower still and are quoted from the efficiency tables
+\citep{green2025tables} rather than computed here.}
+\label{tab:cover}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{\SI{0}{\celsius}} & \multicolumn{2}{c}{\SI{80}{\celsius}} & \multicolumn{2}{c}{\SI{150}{\celsius}}\\
+Structure & bare & cover & bare & cover & bare & cover\\
+\midrule
+GaAs (\SI{1.42}{eV})            & 30.7 & 28.1 & 27.9 & 25.5 & 25.4 & 23.2\\
+TOPCon-Si (\SI{1.12}{eV})       & 31.1 & 28.7 & 27.5 & 25.4 & 24.5 & 22.6\\
+3J InGaP/GaAs/Ge (fixed gaps)   & 34.9 & 33.3 & 31.8 & 30.3 & 29.1 & 27.7\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.9\textwidth]{figR4_practical.png}
+\caption{Ceilings for the three structures, bare versus Fresnel--Ce
+coverglass, at 0/80/\SI{150}{\celsius} (tabulated AM0).}
+\label{fig:practical}
+\end{figure}
+
+\section{Angular-selective emission: radiative-limit bound and its
+erosion by non-radiative recombination}
+\label{sec:angular}
+\subsection{The collimated-beam condition of orbit}
+By detailed balance (Kirchhoff), restricting the solid angle into which a
+cell emits restricts the angle from which it absorbs. Terrestrially this is a
+real trade: a narrow acceptance cone discards diffuse skylight and demands
+tracking; Kosten \emph{et al.} demonstrated the voltage benefit for GaAs
+under these constraints \citep{kosten2013}, and the equivalence of emission
+restriction and concentration is classical
+\citep{araujo1994,marti1997}. Orbit is uniquely favorable for sun-pointed
+arrays: the direct AM0 beam is collimated within the solar disk of half-angle
+$\theta_s\approx\ang{0.266}$ (projected \'etendue
+$\Om=\pi\sin^2\theta_s\approx\SI{6.8e-5}{sr}$), no diffuse component exists,
+and the array is already sun-pointed, so a cell whose emission \'etendue is
+restricted to any $\varepsilon_{\mathrm{em}}\ge\Om$ still accepts the entire
+beam and $\Jsc$ is unchanged. Diffuse-current loss, the terrestrial penalty,
+is absent.
+
+\subsection{The radiative-limit voltage bound and thermal compensation}
+In the radiative limit the saturation current scales with the emission
+\'etendue, so full restriction to the solar disk raises the open-circuit
+voltage by
+\begin{equation}
+\Delta\Voc^{\mathrm{rad}}=\frac{kT_c}{q}\,\ln\!\left(\frac{\pi}{\Om}\right),
+\qquad \ln\!\left(\frac{\pi}{\Om}\right)=10.75 .
+\label{eq:dvoc}
+\end{equation}
+The angle-selective element can be a separate photonic filter between
+coverglass and cell, or integrated with the cell front or rear optics. The
+gain is 253, 278, and \SI{392}{mV} at \SI{0}{\celsius}, \SI{300}{K}, and
+\SI{150}{\celsius}. Because the bonus carries an explicit factor $T_c$, its
+temperature slope is geometric and positive,
+\begin{equation}
+\frac{d\,\Delta\Voc^{\mathrm{rad}}}{dT_c}=\frac{k}{q}\,
+\ln\!\left(\frac{\pi}{\Om}\right)=+\SI{0.926}{mV.K^{-1}} ,
+\label{eq:slope}
+\end{equation}
+and nearly cancels the radiative-limit coefficient of GaAs
+($-\SI{0.95}{mV.K^{-1}}$ \citep{dupre2015}): the fully restricted GaAs cell's
+radiative-limit coefficient is $-\SI{0.03}{mV.K^{-1}}$, and its efficiency
+falls only from 37.9\% to 36.3\% across 0--\SI{150}{\celsius} against
+30.7\%$\to$25.4\% bare. This near-cancellation is the paper's central
+theoretical observation; it holds to better than $\sim$90\% across
+1.0--1.9\,eV in the radiative limit.
+
+\subsection{Erosion by non-radiative recombination: the $\etaext$ correction}
+The bound of Eq.~\eqref{eq:dvoc} applies \emph{only to the radiative
+component of the dark current}. An angular filter does not act on
+non-radiative (Shockley--Read--Hall, Auger) recombination. Let the baseline
+external luminescence efficiency at open circuit, before angular restriction,
+be \citep{ross1967,miller2012,rau2007}
+\begin{equation}
+\etaext=\frac{J_{0,\mathrm{rad}}}{J_{0,\mathrm{rad}}+J_{0,\mathrm{nr}}} .
+\label{eq:etaextdef}
+\end{equation}
+If the angular filter reduces the radiative dark current by $f=\Om/\pi$ and
+leaves the non-radiative saturation component unchanged, then
+\begin{equation}
+\Delta\Voc=\frac{kT_c}{q}\,
+\ln\!\left(\frac{J_{0,\mathrm{rad}}+J_{0,\mathrm{nr}}}
+{f\,J_{0,\mathrm{rad}}+J_{0,\mathrm{nr}}}\right)
+=\frac{kT_c}{q}\,\ln\!\left[\frac{1}{f\,\etaext+(1-\etaext)}\right].
+\label{eq:dvoceta}
+\end{equation}
+At \SI{300}{K} the ideal \SI{278}{mV} collapses to \SI{119}{mV} at
+$\etaext=0.99$, \SI{77}{mV} at $0.95$, and \SI{60}{mV} at $0.90$
+(Fig.~\ref{fig:angular}); the thermal-compensation slope falls in proportion,
+to $+0.40$, $+0.26$, and $+\SI{0.20}{mV.K^{-1}}$, so the GaAs coefficient is
+compensated to $-0.56$, $-0.70$, and $-\SI{0.76}{mV.K^{-1}}$ respectively
+rather than to $-0.03$.
+
+Equation~\eqref{eq:dvoceta} should be read as an effective dark-current
+decomposition at open circuit. A full device calculation would solve
+$J_{sc}=J_{\mathrm{rad}}(V,\varepsilon_{\mathrm{em}})+J_{\mathrm{nr}}(V)$
+with the appropriate voltage dependence and ideality factors of SRH,
+radiative, and Auger recombination; moreover $\etaext$ is itself a function
+of voltage, temperature, and the photon-recycling optical environment, so the
+single-parameter form here is a transparent bound rather than a device model.
+ The full benefit therefore demands a cell whose
+open-circuit recombination is almost purely radiative---exactly the
+photon-recycling, rear-mirror, luminescence-extraction regime that Miller,
+Yablonovitch and Kurtz identify as the condition for approaching the SQ limit
+at all \citep{miller2012,green2012rad,marti1997}. Angular restriction and
+luminescence engineering are thus not independent enhancements: the first is
+contingent on the second.
+
+\paragraph{Relation to present-day cells.} The $\etaext$ values above should
+be read against measured devices. The external luminescence efficiency of the
+record single-junction GaAs cell analyzed by Miller \emph{et
+al.}\citep{miller2012,green2012rad} is of order 20--30\%; at
+$\etaext=0.2$--$0.3$, Eq.~\eqref{eq:dvoceta} gives an angular-restriction
+gain of only 6--\SI{9}{mV} at \SI{300}{K} (Fig.~\ref{fig:angular}b), and the
+thermal-compensation slope is correspondingly negligible. The near-unity
+$\etaext$ regime in which angular restriction becomes a powerful
+thermal-stabilization mechanism therefore lies well beyond the current state
+of the art, and the conditional statement of this paper should be read
+accordingly. The same physics explains why measured GaAs temperature
+coefficients ($\approx-1.7$ to \SI{-2}{mV.K^{-1}}) are steeper than the
+radiative-limit value used here: the non-radiative dark-current component
+both steepens the bare coefficient and caps the restriction benefit, so
+luminescence engineering acts on both sides of the ledger.
+
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.98\textwidth]{figR5_angular.png}
+\caption{(a) GaAs $\Voc$ versus temperature: bare versus solar-disk
+restricted at $\etaext=1$, 0.99, 0.95, 0.90 (tabulated AM0). (b) The
+angular-restriction voltage gain at \SI{300}{K} versus external luminescence
+efficiency (log scale), Eq.~\eqref{eq:dvoceta}: the ideal \SI{278}{mV}
+collapses to \SI{119}{mV} at $\etaext=0.99$ and to 6--\SI{9}{mV} in the
+measured record-GaAs band $\etaext\approx0.2$--$0.3$ (shaded).}
+\label{fig:angular}
+\end{figure}
+
+\section{Illustrative five-year LEO radiation degradation}
+\label{sec:rad}
+LEO degradation is dominated by displacement damage from trapped electrons
+and protons, conventionally expressed as a 1-MeV-electron-equivalent fluence
+$\Phi$ with parameter remaining factors
+\citep{anspaugh1996,messenger2001,yamaguchi2001}; the ionizing dose acts
+mainly through coverglass and adhesive darkening. We adopt an illustrative
+model---remaining factor $\mathrm{RF}=1-C\log_{10}(1+\Phi/\Phi_{\mathrm{ref}})$
+with coefficients respecting the established hardness ordering (Si softest,
+GaAs hardest, the triple junction intermediate with differential sub-cell
+degradation through its soft Ge bottom cell)---at a nominal
+$\Phi_{5\mathrm{yr}}=\SI{3e14}{cm^{-2}}$ behind \SI{100}{\micro\meter}
+coverglass at \SI{80}{\celsius}. Mission-specific fluences require the
+AP8/AE8 or AP9/AE9 trapped-particle models
+\citep{vette1991,ginet2013} via SPENVIS \citep{heynderickx2004} and are
+outside our scope; the curves of Fig.~\ref{fig:rad} are for architecture
+comparison only.
+
+The essential correction relative to a purely geometric argument is that the
+angular-restriction gain is \emph{not} radiation-independent. The geometric
+factor in Eq.~\eqref{eq:dvoceta} is unaffected by displacement damage, but
+the realized voltage gain depends on the post-irradiation external
+luminescence yield, and displacement damage lowers $\etaext$ by adding
+non-radiative centers. Figure~\ref{fig:rad} therefore shows the
+angle-restricted GaAs cell twice: in the radiative limit ($\etaext=1$,
+dashed), and with an illustrative $\etaext$ trajectory degrading from 0.99 at
+beginning of life to 0.95 at five years. In the radiative limit the
+restricted cell retains 96.7\% of its power, identical to bare GaAs; with the
+degrading-$\etaext$ trajectory it retains 93.7\%, ending at 26.7\% against
+the triple junction's 29.2\%. The honest conclusion is that angular
+restriction \emph{narrows but does not close} the end-of-life gap to the
+triple junction under these assumptions; closing it requires maintaining
+$\etaext$ near unity through end of life, which is an open materials and
+device problem, not a geometric given.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.86\textwidth]{figR6_radiation.png}
+\caption{Illustrative five-year LEO degradation at \SI{80}{\celsius} behind
+\SI{100}{\micro\meter} coverglass ($\Phi_{5\mathrm{yr}}=\SI{3e14}{cm^{-2}}$
+1-MeV-electron equivalent). The angle-restricted GaAs cell is shown in the
+radiative limit (dashed) and with $\etaext$ degrading from 0.99 to 0.95.
+Remaining-factor coefficients are representative of the published hardness
+ordering \citep{anspaugh1996,yamaguchi2001}; mission predictions require
+orbit-specific fluence modelling \citep{vette1991,ginet2013,heynderickx2004}.}
+\label{fig:rad}
+\end{figure}
+
+\section{The ceilings as design targets}
+\label{sec:design}
+A detailed-balance ceiling is useful as a target: a fabricated cell is scored
+as the fraction $\eta_{\mathrm{achieved}}/\eta_{\mathrm{ceiling}}$ of what
+physics allows under its actual operating conditions. The recommended use of
+the present results is sequential: read the bare ceiling at the array's
+sunlit operating temperature (Fig.~\ref{fig:ceiling}); subtract the
+coverglass penalty for the chosen cover (Table~\ref{tab:cover}); apply the
+mission radiation remaining factor for the target orbit
+(Section~\ref{sec:rad}); and assess the angular-restriction opportunity of
+Section~\ref{sec:angular} \emph{jointly with} the achievable end-of-life
+$\etaext$, since Eq.~\eqref{eq:dvoceta} makes the recoverable thermal penalty
+a function of luminescence engineering rather than geometry alone.
+
+\section{Relation to prior work}
+\label{sec:related}
+This work extends, and is continuous with, five lines of detailed-balance
+literature: the thermodynamic foundation
+\citep{shockley1961,ross1967,wurfel1982,landsberg1980,luque1997,landsberg1998,markvart2008};
+multi-gap limits \citep{henry1980,devos1980,araujo1994}; material-specific
+limits \citep{tiedje1984,kerr2003,richter2013}; luminescence, reciprocity and
+photonic design
+\citep{miller2012,rau2007,green2012rad,polman2012,yablonovitch1982,yablonovitch1987,kosten2013,marti1997};
+and the temperature dependence of the limit \citep{dupre2015,dupre2017}. The
+specific contributions claimed here are narrow: (i) that in a sun-pointed
+AM0 orbital field, angular restriction can recover the beam--hemisphere
+entropy loss without the terrestrial diffuse-light penalty; (ii) that
+because the radiative-limit voltage bonus scales with cell temperature, it
+can partially compensate the radiative $\Voc$ temperature coefficient; and
+(iii) the quantitative statement, Eq.~\eqref{eq:dvoceta}, of how both effects
+collapse with external luminescence efficiency, which converts the idea from
+a geometric bonus into a joint angular-and-luminescence design requirement.
+The temperature-resolved AM0 recomputation itself
+(Sections~\ref{sec:sq}--\ref{sec:cover}) is supporting context: its
+ingredients are established
+\citep{henry1980,ruhle2016,dupre2015,yamaguchi2001}, and its value is the
+consolidated, spectrum-faithful target set for LEO design.
+
+\section{Conclusions}
+\label{sec:conc}
+Computed with the tabulated ASTM extraterrestrial spectrum, the
+single-junction detailed-balance ceiling for space is a temperature-resolved
+band---31.4\%/28.2\%/25.5\% at the optimum gap for 0/80/\SI{150}{\celsius}
+---and behind a physically modelled cerium coverglass the three candidate
+structures reach 28.1/25.5/23.2\% (GaAs), 28.7/25.4/22.6\% (TOPCon-Si,
+a terrestrial-heritage candidate rather than a flight-proven architecture),
+and 33.3/30.3/27.7\% (fixed-gap InGaP/GaAs/Ge). For sun-pointed orbital
+arrays, angular-selective emission is uniquely attractive because the
+collimated AM0 beam removes the terrestrial diffuse-light penalty: in the
+radiative limit it adds \SIrange{253}{392}{mV} of $\Voc$ across the thermal
+range and compensates the GaAs temperature coefficient forty-fold. That
+bound, however, is contingent on near-unity external luminescence: the gain
+falls to \SI{119}{mV} at $\etaext=0.99$ and \SI{60}{mV} at $0.90$, the
+thermal compensation weakens in proportion, and an illustrative five-year
+LEO model with degrading $\etaext$ shows the restricted GaAs cell narrowing
+but not closing its end-of-life gap to the triple junction. The practical
+statement of this paper is therefore conditional and, we believe, the more
+useful for it: angular restriction is a potentially powerful
+thermal-stabilization mechanism for space single junctions, \emph{if and
+only if} photon-recycling optical design maintains the external luminescence
+efficiency near unity through end of life---a target that is measurable
+(electroluminescence telemetry via reciprocity \citep{rau2007}), falsifiable,
+and, on present evidence, open.
+
+\section*{Acknowledgements}
+The author gratefully acknowledges the Adaptive Waves team for the
+preparation of the simulation results and for the validation runs
+underpinning the figures and tables.
+
+\section*{Author Contributions}
+N.S. conceived the study, developed the models, performed the analysis, and
+wrote the manuscript.
+
+\section*{Supporting Information}
+Supplementary MATLAB code implementing the detailed-balance limits and the
+Fresnel--Ce coverglass optical model (wavelength-dependent $n$, $k$,
+\SIrange{300}{1200}{nm} with stated infrared extension) accompanies this
+article as Supporting Information.
+
+\appendix
+\section{Computational method}
+Detailed-balance quantities are computed by numerical quadrature on the
+tabulated spectrum's native grid mapped to photon energy. The radiative
+saturation current uses the Boltzmann form of the generalized Planck
+emission with a perfect rear mirror (front-hemisphere \'etendue $\pi$),
+accurate to better than 0.1\% at the voltages of interest; maximum power is
+located by root-finding on $dP/dV$. The loss decomposition follows
+Eqs.~\eqref{eq:lu}--\eqref{eq:lr} with $\eta+L_{\mathrm{unabs}}+L_{\mathrm{th}}+L_r=1$
+verified numerically. Non-radiative recombination is parameterized by
+$\etaext$ as in Eq.~\eqref{eq:dvoceta}. The triple junction is solved as a
+series current-matched three-diode stack; the ideal three-junction optimum is
+obtained by grid search over gap triplets. Angular restriction scales the
+radiative component of the emission \'etendue by $\varepsilon_{\mathrm{em}}/\pi$,
+with the solar-disk value $\Om=\pi\sin^2(\ang{0.266})$. Temperature
+coefficients are central differences over 298--302\,K.
+
+
+\section{Band-gap temperature dependence (Varshni)}
+\label{app:varshni}
+The ceilings of the main text hold each band gap fixed across the thermal
+range. Real gaps shrink with temperature, $E_g(T)=E_g(0)-\alpha
+T^2/(T+\beta)$; for GaAs ($\alpha=\SI{5.405e-4}{eV.K^{-1}}$,
+$\beta=\SI{204}{K}$) the gap falls by \SI{70}{meV} from 0 to
+\SI{150}{\celsius}, and for Si ($\alpha=\SI{4.73e-4}{eV.K^{-1}}$,
+$\beta=\SI{636}{K}$) by \SI{41}{meV}. Repeating the bare-cell calculation
+with $E_g(T)$ changes the 0$\to$\SI{150}{\celsius} ceiling swing from
+$-5.28$ to $-5.14$ points for GaAs (slightly favorable, the shrinking gap
+drifting toward the hot-case optimum of \SI{1.35}{eV}) and from $-6.59$ to
+$-6.97$ points for Si (unfavorable, the gap moving further below optimum).
+The correction is at most 0.4 point across the range considered and does not
+alter any comparative conclusion; flight prediction should nonetheless
+include $E_g(T)$.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

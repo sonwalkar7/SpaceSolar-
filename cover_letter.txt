@@ -1,0 +1,45 @@
+Cover Letter — Progress in Photovoltaics: Research and Applications
+
+Dear Editor,
+
+Please consider the enclosed Research Article, "Revisiting SQ Limit for Space
+PV: Temperature-Resolved Detailed-Balance Limits for Space Photovoltaics under
+AM0 Illumination with Angular-Selective Emission: GaAs, Triple-Junction, and
+TOPCon-Silicon Cells in Low Earth Orbit," for publication in Progress in
+Photovoltaics: Research and Applications.
+
+The paper provides temperature-resolved detailed-balance ceilings for
+low-Earth-orbit photovoltaics, computed with the tabulated ASTM
+extraterrestrial reference spectrum and a physical Fresnel-plus-cerium
+coverglass optical model, for a GaAs single junction, the ROSA-class
+InGaP/GaAs/Ge triple junction, and TOPCon silicon as a terrestrial-heritage
+candidate. Its specific contributions are: (i) the observation that
+angular-selective emission carries no photocurrent penalty for sun-pointed
+arrays under the collimated AM0 beam, unlike terrestrial flat plates; (ii) the
+resulting radiative-limit voltage bonus (kTc/q)ln(pi/Omega_s) whose
+temperature slope nearly cancels the GaAs Voc temperature coefficient; and
+(iii) the quantitative statement of how both effects collapse with external
+luminescence efficiency, ΔVoc = (kTc/q)ln{1/[f·ηext+(1−ηext)]}, which converts
+the idea from a geometric bonus into a joint angular-and-luminescence design
+requirement. We state plainly that at today's record-cell external
+luminescence yields the gain is single-digit millivolts, and we frame the
+mechanism as a conditional, falsifiable target rather than a claimed
+enhancement.
+
+The work is theoretical; all results are reproducible from the equations and
+parameters stated in the text and appendices, and supplementary MATLAB code
+implementing the detailed-balance limits and the coverglass optical model
+accompanies the submission.
+
+This manuscript is original, is not under consideration elsewhere, and all
+funding and conflict-of-interest information is disclosed on the title page
+(NSF SBIR Award No. 2127034; author affiliation with Adaptive Waves Inc.).
+
+Suggested reviewers: researchers active in detailed-balance limits,
+photon management, and space photovoltaics (e.g., groups of the
+angular-restriction, luminescence-extraction, and temperature-coefficient
+literatures cited in the manuscript).
+
+Sincerely,
+Nishikant Sonwalkar
+Adaptive Waves Inc., Boston, MA
